@@ -1,277 +1,282 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ClassiCube Hub - Skins, Mods, Recursos y Consejos</title>
-<meta name="description" content="Todo sobre ClassiCube en español: skins, mods, plugins, texturas, recursos, controles, comandos y consejos.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>LatamServer · ClassiCube</title>
+<meta name="description" content="Servidor de ClassiCube: skins, bloques, guía y comandos.">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
-:root{--verde:#52a535;--verde2:#3c8527;--oscuro:#1e1e1f;--panel:#2b2c2d;--panel2:#313233;--borde:#0e0e0f;--texto:#e6e6e6;--suave:#b8b8bc;--oro:#ffd23f;--rosa:#ff6fb5;--azul:#4aa8ff;--px:'Press Start 2P',monospace}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:74px}
-body{margin:0;background:var(--oscuro);color:var(--texto);font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden}
-h1,h2,h3{font-family:var(--px);line-height:1.5;margin:0;font-weight:400}
-a{color:inherit;text-decoration:none}
-/* ---------- NAV ---------- */
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:4px;padding:8px 12px;background:rgba(14,14,15,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:4px solid var(--verde);overflow-x:auto;transition:background .3s}
-nav .logo{font-family:var(--px);font-size:12px;color:var(--oro);margin-right:12px;white-space:nowrap;text-shadow:2px 2px 0 #000}
-nav a{font-family:var(--px);font-size:9px;color:#fff;padding:11px 10px;white-space:nowrap;border-radius:3px;position:relative}
-nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:5px;height:3px;background:var(--verde);transform:scaleX(0);transition:transform .25s}
-nav a:hover::after,nav a.act::after{transform:scaleX(1)}
-#barra{position:fixed;top:0;left:0;height:4px;width:0;background:var(--oro);z-index:60}
-/* ---------- BOTONES ---------- */
-.btn{font-family:var(--px);font-size:11px;border:0;cursor:pointer;padding:15px 20px;color:#fff;background:var(--verde2);display:inline-block;position:relative;text-shadow:2px 2px 0 #0006;box-shadow:inset -4px -4px 0 #0005,inset 4px 4px 0 #fff4,0 5px 0 #1d4a12;transition:transform .08s,filter .15s;text-align:center}
-.btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
-.btn:active{transform:translateY(4px);box-shadow:inset -4px -4px 0 #0005,inset 4px 4px 0 #fff4,0 1px 0 #1d4a12}
-.btn.oro{background:#c99a00;box-shadow:inset -4px -4px 0 #0005,inset 4px 4px 0 #fff5,0 5px 0 #6b5000;color:#1a1300;text-shadow:none}
-.btn.gris{background:#6b6b6e;box-shadow:inset -4px -4px 0 #0005,inset 4px 4px 0 #fff4,0 5px 0 #2d2d2f}
-.btn.peq{font-size:8px;padding:10px 12px}
-/* ---------- HERO ---------- */
-.hero{min-height:100vh;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;padding:110px 16px 150px;background:linear-gradient(#2f7de1 0%,#6bb4ff 45%,#bfe3ff 80%,#e8f6ff 100%)}
-.sol{position:absolute;top:12%;right:12%;width:70px;height:70px;background:#fff7b0;box-shadow:0 0 0 8px #fff7b055,0 0 70px 30px #fff4a088;animation:pulso 6s ease-in-out infinite}
-@keyframes pulso{50%{transform:scale(1.08)}}
-.nube{position:absolute;background:#fff;opacity:.9;height:30px;box-shadow:30px -20px 0 #fff,60px 0 0 #fff,90px -10px 0 #fff;animation:mover linear infinite}
-@keyframes mover{from{transform:translateX(-200px)}to{transform:translateX(130vw)}}
-.capa{position:absolute;left:-5%;right:-5%;bottom:0;will-change:transform;transition:transform .15s ease-out}
-.m1{height:52%;background:#7fb3d9;clip-path:polygon(0 100%,0 60%,8% 40%,16% 58%,26% 28%,36% 52%,46% 34%,58% 56%,68% 30%,80% 54%,90% 38%,100% 55%,100% 100%)}
-.m2{height:40%;background:#5f9b4a;clip-path:polygon(0 100%,0 55%,10% 38%,20% 58%,34% 30%,48% 56%,60% 36%,74% 58%,86% 34%,100% 52%,100% 100%)}
-.m3{height:26%;background:#3f7d2f;clip-path:polygon(0 100%,0 50%,14% 30%,28% 55%,44% 25%,60% 52%,76% 28%,90% 50%,100% 35%,100% 100%)}
-.pasto{position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(#52a535 0 22px,#7a5230 22px);border-top:6px solid #3c8527;z-index:3}
-#cv{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.contenido{position:relative;z-index:4;max-width:820px}
-.hero h1{font-size:clamp(26px,7vw,54px);color:#fff;text-shadow:5px 5px 0 #1b3a5c;margin-bottom:6px}
-.hero h1 span{color:var(--oro)}
-.escribe{font-size:clamp(17px,3.6vw,24px);color:#fff;text-shadow:2px 2px 0 #1b3a5c;min-height:2.2em;margin:14px 0 26px;font-weight:600}
-.escribe::after{content:"|";animation:parp 1s steps(1) infinite}
-@keyframes parp{50%{opacity:0}}
-.escena{height:150px;perspective:700px;margin:6px auto 18px;display:flex;justify-content:center;align-items:center}
-.cubo{width:80px;height:80px;position:relative;transform-style:preserve-3d;animation:giro 14s linear infinite;filter:drop-shadow(0 18px 14px #0005)}
-@keyframes giro{from{transform:rotateX(-24deg) rotateY(0)}to{transform:rotateX(-24deg) rotateY(360deg)}}
-.cubo i{position:absolute;inset:0;border:2px solid #0003;image-rendering:pixelated}
-.lado{background:linear-gradient(#5aa83a 0 24%,#8a5a34 24%);background-size:100% 100%}
-.cubo .f{transform:translateZ(40px)}.cubo .b{transform:rotateY(180deg) translateZ(40px)}
-.cubo .l{transform:rotateY(-90deg) translateZ(40px)}.cubo .r{transform:rotateY(90deg) translateZ(40px)}
-.cubo .t{background:#5aa83a;transform:rotateX(90deg) translateZ(40px)}.cubo .d{background:#7a5230;transform:rotateX(-90deg) translateZ(40px)}
-.bajar{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);z-index:5;font-family:var(--px);font-size:9px;color:#fff;text-shadow:2px 2px 0 #000;animation:rebote 1.6s ease-in-out infinite}
-@keyframes rebote{50%{transform:translate(-50%,10px)}}
-/* ---------- SECCIONES ---------- */
-main{background:var(--oscuro)}
-.franja{background:var(--panel);border-block:4px solid #000;padding:26px 16px}
-.stats{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;text-align:center}
-.stats b{display:block;font-family:var(--px);font-size:clamp(18px,4vw,28px);color:var(--oro);text-shadow:3px 3px 0 #000}
-.stats span{color:var(--suave);font-size:15px}
-section{max-width:1040px;margin:0 auto;padding:70px 16px 10px}
-h2{font-size:clamp(15px,3.6vw,22px);color:#fff;margin-bottom:8px;text-shadow:3px 3px 0 #000}
-h2::before{content:"";display:inline-block;width:14px;height:14px;background:var(--verde);margin-right:12px;box-shadow:inset -3px -3px 0 #0005,inset 3px 3px 0 #fff4}
-.lead{color:var(--suave);margin:0 0 22px}
-h3.sub{margin:34px 0 14px;font-size:11px;color:var(--oro)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:var(--panel2);border:3px solid var(--borde);border-top:6px solid var(--verde);padding:18px;box-shadow:6px 6px 0 #000;display:block;transition:transform .15s ease-out,box-shadow .2s,border-color .2s;transform-style:preserve-3d;position:relative}
-a.card:hover{border-top-color:var(--oro);box-shadow:10px 10px 0 #000}
-.card h3{font-size:10px;margin-bottom:10px;color:#fff}
-.card p{margin:0;color:var(--suave)}
-.etiqueta{display:inline-block;font-size:13px;background:#000;color:#7CFC00;padding:1px 9px;margin-top:10px;font-family:Consolas,monospace}
-.sk{border-top-color:var(--rosa)}.mod{border-top-color:var(--azul)}
-.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.filtros button{font-family:var(--px);font-size:8px;padding:11px;border:3px solid #000;background:var(--panel);color:#fff;cursor:pointer;transition:background .15s,transform .1s}
-.filtros button:hover{transform:translateY(-2px);background:#3a3b3c}
-.filtros button.on{background:var(--verde2)}
-.buscar{width:100%;padding:13px 14px;font-size:17px;border:3px solid #000;margin-bottom:14px;background:#111;color:#fff;font-family:inherit}
-.buscar:focus{outline:3px solid var(--verde)}
-table{width:100%;border-collapse:collapse;background:var(--panel2);border:3px solid #000}
-td,th{padding:10px 14px;border-bottom:2px solid #000;text-align:left;vertical-align:top}
-tr:hover td{background:#3a3b3c}
-th{font-family:var(--px);font-size:9px;color:var(--oro);background:#222}
-.cmd{background:#000;color:#7CFC00;padding:2px 8px;font-family:Consolas,monospace;font-size:15px;cursor:pointer;transition:background .15s}
-.cmd:hover{background:#1a3a10}
-.nota{font-size:14px;color:#9a9aa6;margin-top:10px}
-.dato{text-align:center;font-size:21px;padding:34px 18px}
-.dato p{color:#fff}
-/* ---------- SKINS ---------- */
-.visor{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-end;justify-content:center;margin-top:18px}
-.visor canvas{background:repeating-conic-gradient(#171718 0 25%,#1d1d1e 0 50%) 0 0/24px 24px;border:3px solid #000;image-rendering:pixelated}
-.visor .col{display:flex;flex-direction:column;gap:10px;align-items:center}
-.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
-.mini{text-align:center;padding:12px}
-.mini canvas{image-rendering:pixelated;background:repeating-conic-gradient(#171718 0 25%,#1d1d1e 0 50%) 0 0/16px 16px;border:2px solid #000;display:block;margin:0 auto 8px}
-.mini span{font-size:15px;display:block;word-break:break-all;color:#fff}
-/* ---------- CTA ---------- */
-.cta{margin-top:70px;text-align:center;padding:60px 16px;background:linear-gradient(#2a3f1f,#1d2a15);border-block:4px solid #000;position:relative;overflow:hidden}
-.cta h2{font-size:clamp(16px,4vw,26px);margin-bottom:14px}
-.cta h2::before{display:none}
-footer{text-align:center;padding:30px 14px 50px;background:#0a0a0b;color:#8a8a94;font-size:14px;border-top:4px solid var(--verde)}
-/* ---------- EFECTOS ---------- */
-.rv{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
-.rv.on{opacity:1;transform:none}
-.rastro{position:fixed;width:8px;height:8px;pointer-events:none;z-index:99;animation:desv .7s forwards}
-@keyframes desv{to{opacity:0;transform:translateY(18px) scale(.2)}}
-#aviso{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:#000;color:#fff;border:3px solid var(--verde);font-family:var(--px);font-size:9px;padding:12px 16px;z-index:100;transition:transform .3s}
-#aviso.on{transform:translate(-50%,0)}
-#subir{position:fixed;right:16px;bottom:16px;z-index:40;width:48px;height:48px;font-size:18px;display:none;padding:0}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+:root{--g:#5da13a;--gd:#3d6e24;--d:#7a5230;--dd:#4a3018;--s:#8a8a8a;--bg:#1b1410;--card:#2a2018;--t:#f3ead8;--a:#f4c20d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,sans-serif;color:var(--t);background:var(--bg);background-size:64px;image-rendering:pixelated;line-height:1.6}
+.px{font-family:'Press Start 2P',monospace;line-height:1.5}
+nav{position:sticky;top:0;z-index:10;background:#111c;backdrop-filter:blur(6px);border-bottom:4px solid var(--gd);display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;padding:10px}
+nav b{font-family:'Press Start 2P',monospace;font-size:12px;color:var(--a);margin-right:10px}
+nav a{color:var(--t);text-decoration:none;font-size:13px;padding:6px 10px;border:2px solid transparent}
+nav a:hover{border-color:var(--g);background:#0006}
+header{text-align:center;padding:70px 16px 60px;background:linear-gradient(#6ab6ff 0,#a8d8ff 55%,#a8d8ff 100%);color:#10202e;position:relative;border-bottom:16px solid var(--g);box-shadow:0 16px 0 var(--d)}
+header h1{font-size:clamp(20px,5vw,44px);text-shadow:4px 4px 0 #fff8;margin-bottom:14px}
+header p{max-width:640px;margin:0 auto 24px;font-size:17px}
+.hero-skin{display:flex;justify-content:center;gap:10px;margin-bottom:20px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.btn{display:inline-block;font-family:'Press Start 2P',monospace;font-size:12px;color:#fff;background:var(--g);border:4px solid #000;box-shadow:inset -4px -4px 0 #0005,inset 4px 4px 0 #fff4;padding:14px 18px;margin:6px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#6fb94a;transform:translateY(-2px)}
+.btn.alt{background:#555}
+.btn.gold{background:#d49b00}
+main{max-width:1100px;margin:auto;padding:0 16px}
+section{padding:60px 0 10px}
+h2{font-family:'Press Start 2P',monospace;font-size:clamp(14px,3vw,22px);color:var(--a);margin-bottom:8px;text-shadow:3px 3px 0 #000}
+.sub{opacity:.8;margin-bottom:24px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.card{background:var(--card);border:4px solid #000;box-shadow:inset 4px 4px 0 #fff1,inset -4px -4px 0 #0006;padding:16px}
+.card h3{font-size:15px;margin:6px 0;color:var(--a)}
+.card p{font-size:14px;opacity:.9}
+.ico{font-size:30px}
+.skin{text-align:center}
+.skin canvas{width:96px;height:192px;image-rendering:pixelated;background:linear-gradient(#9fd3ff,#d6eeff);border:3px solid #000;margin-bottom:8px}
+.skin small{display:block;opacity:.7;margin-bottom:8px}
+.skin .btn{font-size:9px;padding:8px 10px;margin:0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
+.tools button,.tools input{font:inherit;font-size:13px;padding:9px 12px;border:3px solid #000;background:#3a2c20;color:var(--t);cursor:pointer}
+.tools button.on{background:var(--g);color:#fff}
+.tools input{cursor:text;flex:1;min-width:160px}
+.blocks{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+.blk{text-align:center;font-size:12px}
+.blk canvas{width:84px;height:84px;image-rendering:pixelated;border:3px solid #000;display:block;margin:0 auto 6px;transition:.15s}
+.blk canvas:hover{transform:scale(1.12) rotate(-3deg)}
+.steps{counter-reset:s;list-style:none;display:grid;gap:12px}
+.steps li{counter-increment:s;background:var(--card);border:4px solid #000;padding:14px 14px 14px 64px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:50%;transform:translateY(-50%);font-family:'Press Start 2P',monospace;background:var(--g);color:#fff;width:36px;height:36px;display:grid;place-items:center;border:3px solid #000}
+code{background:#000;color:#7CFC8A;padding:2px 7px;font-family:ui-monospace,monospace;font-size:13px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:4px solid #000}
+td,th{padding:10px 14px;text-align:left;border-bottom:2px solid #000;font-size:14px}
+th{background:var(--gd);font-family:'Press Start 2P',monospace;font-size:10px}
+details{background:var(--card);border:4px solid #000;margin-bottom:10px;padding:12px 16px}
+summary{cursor:pointer;font-weight:700;color:var(--a)}
+details p{margin-top:8px;font-size:14px}
+.stats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:-40px;position:relative;z-index:2;padding-top:0}
+.stat{background:var(--card);border:4px solid #000;text-align:center;padding:16px}
+.stat b{display:block;font-family:'Press Start 2P',monospace;font-size:18px;color:var(--a);margin-bottom:6px}
+footer{margin-top:80px;background:var(--dd);border-top:16px solid var(--g);text-align:center;padding:36px 16px;font-size:14px}
+footer a{color:var(--a)}
+@media(max-width:600px){section{padding-top:44px}}
 </style>
 </head>
 <body>
-<div id="barra"></div>
 
-<nav id="nav">
-  <span class="logo">CLASSICUBE</span>
-  <a href="#skins">SKINS</a><a href="#mods">MODS</a><a href="#recursos">RECURSOS</a><a href="#consejos">CONSEJOS</a>
-  <a href="#controles">CONTROLES</a><a href="#comandos">COMANDOS</a><a href="#datos">DATOS</a>
+<nav>
+  <b>⛏ LATAMSERVER</b>
+  <a href="#inicio">Inicio</a><a href="#skins">Skins</a><a href="#bloques">Bloques</a>
+  <a href="#jugar">Cómo jugar</a><a href="#comandos">Comandos</a><a href="#reglas">Reglas</a><a href="#faq">FAQ</a>
 </nav>
 
-<header class="hero" id="inicio">
-  <div class="sol"></div>
-  <div class="nube" style="top:14%;width:70px;animation-duration:70s"></div>
-  <div class="nube" style="top:28%;width:90px;animation-duration:95s;animation-delay:-40s"></div>
-  <div class="nube" style="top:8%;width:60px;animation-duration:120s;animation-delay:-80s"></div>
-  <div class="capa m1" data-v="0.3"></div>
-  <div class="capa m2" data-v="0.6"></div>
-  <div class="capa m3" data-v="1"></div>
-  <canvas id="cv"></canvas>
-  <div class="contenido">
-    <div class="escena"><div class="cubo">
-      <i class="lado f"></i><i class="lado b"></i><i class="lado l"></i><i class="lado r"></i><i class="t"></i><i class="d"></i>
-    </div></div>
-    <h1>CLASSI<span>CUBE</span> HUB</h1>
-    <div class="escribe" id="escribe"></div>
-    <a class="btn" href="#skins">VER SKINS</a>
-    <a class="btn oro" href="#mods">MODS Y PLUGINS</a>
-    <a class="btn gris" href="https://www.classicube.net" target="_blank" rel="noopener">JUGAR AHORA</a>
-  </div>
-  <a class="bajar" href="#stats">&#9660; BAJA</a>
-  <div class="pasto"></div>
+<header id="inicio">
+  <div class="hero-skin" id="heroSkins"></div>
+  <h1 class="px">LATAMSERVER</h1>
+  <p>Construye, explora y juega con amigos en ClassiCube. Parkour, minijuegos, mapas enormes y texturas personalizadas. ¡Todo gratis!</p>
+  <a class="btn" href="https://www.classicube.net" target="_blank" rel="noopener">▶ JUGAR AHORA</a>
+  <a class="btn gold" href="#skins">🎨 VER SKINS</a>
+  <a class="btn alt" href="https://github.com/TU_USUARIO/TU_REPO" target="_blank" rel="noopener">⭐ GITHUB</a>
 </header>
 
 <main>
-
-<div class="franja" id="stats">
   <div class="stats">
-    <div class="rv"><b data-n="100" data-s="%">0</b><span>Gratis</span></div>
-    <div class="rv"><b id="cSkins" data-n="0">0</b><span>Skins en galería</span></div>
-    <div class="rv"><b id="cRec" data-n="0">0</b><span>Recursos</span></div>
-    <div class="rv"><b id="cCons" data-n="0">0</b><span>Consejos</span></div>
+    <div class="stat"><b>24/7</b>Servidor online</div>
+    <div class="stat"><b id="nSkins">0</b>Skins</div>
+    <div class="stat"><b id="nBlocks">0</b>Bloques</div>
+    <div class="stat"><b>0$</b>Gratis</div>
   </div>
-</div>
 
-<!-- SKINS -->
-<section id="skins">
-  <h2 class="rv">SKINS</h2>
-  <p class="lead rv">Mira la skin de cualquier jugador, descárgala y úsala en ClassiCube.</p>
-
-  <div class="card sk rv" data-tilt>
-    <h3>VISOR DE SKINS</h3>
-    <p>Escribe el nombre de una cuenta de ClassiCube o de Minecraft Java.</p>
-    <input class="buscar" id="nick" type="text" maxlength="32" placeholder="Nombre de cuenta" autocomplete="off" style="margin-top:12px">
-    <button class="btn" id="verSkin">VER SKIN</button>
-    <div class="visor" id="visor" style="display:none">
-      <canvas id="cuerpo" width="128" height="256"></canvas>
-      <canvas id="cabeza" width="128" height="128"></canvas>
-      <div class="col">
-        <button class="btn gris peq" id="girar">GIRAR</button>
-        <a class="btn oro peq" id="skinDl" href="#" target="_blank" rel="noopener">DESCARGAR PNG</a>
-      </div>
+  <section>
+    <h2>¿QUÉ HAY AQUÍ?</h2>
+    <p class="sub">Un servidor hecho por y para la comunidad.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">🏃</div><h3>Parkour</h3><p>Recorridos largos y difíciles con bloques personalizados.</p></div>
+      <div class="card"><div class="ico">🗺️</div><h3>Mapas enormes</h3><p>Un mapa principal gigante, decorado y lleno de rincones por descubrir.</p></div>
+      <div class="card"><div class="ico">🎮</div><h3>Minijuegos</h3><p>Among Us, FNF y más, con partidas para jugar con amigos.</p></div>
+      <div class="card"><div class="ico">🧩</div><h3>Texture pack</h3><p>Texturas y animaciones propias que se descargan solas al entrar.</p></div>
+      <div class="card"><div class="ico">🧭</div><h3>Minimapa</h3><p>Ubícate fácil en los mapas grandes con el minimapa del servidor.</p></div>
+      <div class="card"><div class="ico">💬</div><h3>Comunidad</h3><p>Gente de toda Latinoamérica. ¡Hazte amigos y construye en equipo!</p></div>
     </div>
-    <p id="skinMsg" class="nota"></p>
-  </div>
+  </section>
 
-  <h3 class="sub">GALERÍA</h3>
-  <div class="galeria" id="galeria"></div>
-  <p class="nota">Para poner tus skins, edita la lista <b>GALERIA</b> en el código con nombres de cuentas reales.</p>
+  <section id="skins">
+    <h2>🎨 SKINS</h2>
+    <p class="sub">Haz clic en <b>Descargar</b> para guardar el PNG (64x32). Súbelo en tu cuenta de classicube.net → Skin.</p>
+    <div class="tools" id="filters"></div>
+    <div class="grid" id="skinGrid"></div>
+  </section>
 
-  <h3 class="sub">BUSCA POR ESTILO</h3>
-  <p class="nota" style="margin:-6px 0 12px">ClassiCube acepta skins de Minecraft (PNG), así que puedes usar los sitios de skins.</p>
-  <div class="grid" id="estilos"></div>
+  <section id="bloques">
+    <h2>🧱 BLOQUES</h2>
+    <p class="sub">Los materiales con los que construyes tu mundo.</p>
+    <div class="blocks" id="blockGrid"></div>
+  </section>
 
-  <h3 class="sub">CÓMO ELEGIR UNA BUENA SKIN</h3>
-  <div class="grid">
-    <div class="card sk rv" data-tilt><h3>FORMATO</h3><p>Archivo PNG de 64x32 o 64x64 píxeles.</p></div>
-    <div class="card sk rv" data-tilt><h3>CONTRASTE</h3><p>Colores que se distingan. Una skin muy oscura se pierde en mapas oscuros.</p></div>
-    <div class="card sk rv" data-tilt><h3>IDENTIDAD</h3><p>Un color dominante y un detalle único hacen que te reconozcan de lejos.</p></div>
-    <div class="card sk rv" data-tilt><h3>PRUÉBALA</h3><p>Mírala de frente y de espaldas con el visor antes de usarla.</p></div>
-  </div>
-
-  <h3 class="sub">CÓMO CAMBIAR TU SKIN</h3>
-  <div class="card sk rv">
-    <ol style="margin:0;padding-left:22px;color:var(--suave)">
-      <li>Entra a <b>classicube.net</b> e inicia sesión.</li>
-      <li>Abre la configuración de tu cuenta.</li>
-      <li>Sube tu PNG en la sección de skin.</li>
-      <li>Reconéctate al servidor para verla.</li>
+  <section id="jugar">
+    <h2>▶ CÓMO JUGAR</h2>
+    <p class="sub">En 5 pasos estás dentro.</p>
+    <ol class="steps">
+      <li>Crea tu cuenta gratis en <a style="color:var(--a)" href="https://www.classicube.net" target="_blank" rel="noopener">classicube.net</a>.</li>
+      <li>Descarga el cliente (Windows, Mac, Linux, Android o navegador).</li>
+      <li>Abre el juego e inicia sesión con tu cuenta.</li>
+      <li>Entra a <b>Servidores</b> y busca <code>LatamServer</code> (o pega tu enlace directo de conexión).</li>
+      <li>Acepta el texture pack cuando te lo pida. ¡A construir!</li>
     </ol>
-    <p class="nota">Los nombres de las opciones pueden cambiar. Si no la encuentras, revisa el sitio oficial.</p>
-  </div>
+    <p style="margin-top:16px">
+      <a class="btn" href="https://www.classicube.net/download/" target="_blank" rel="noopener">⬇ DESCARGAR CLIENTE</a>
+      <a class="btn alt" href="https://www.classicube.net/server/list" target="_blank" rel="noopener">📜 LISTA DE SERVIDORES</a>
+    </p>
+  </section>
 
-  <h3 class="sub">CREA LA TUYA</h3>
-  <div class="grid">
-    <a class="card sk rv" data-tilt href="https://www.minecraftskins.com/editor/" target="_blank" rel="noopener"><h3>EDITOR SKINDEX</h3><p>Editor en el navegador para empezar rápido.</p></a>
-    <a class="card sk rv" data-tilt href="https://www.blockbench.net" target="_blank" rel="noopener"><h3>BLOCKBENCH</h3><p>Editor gratuito más completo, también 3D.</p></a>
-    <a class="card sk rv" data-tilt href="https://www.minecraftskins.com" target="_blank" rel="noopener"><h3>SKINDEX</h3><p>Miles de skins para descargar y editar.</p></a>
-  </div>
-</section>
+  <section id="comandos">
+    <h2>⌨ COMANDOS</h2>
+    <p class="sub">Escríbelos en el chat.</p>
+    <table>
+      <tr><th>COMANDO</th><th>QUÉ HACE</th></tr>
+      <tr><td><code>/help</code></td><td>Muestra la ayuda y la lista de comandos.</td></tr>
+      <tr><td><code>/goto [mapa]</code></td><td>Viaja a otro mapa (main, parkour…).</td></tr>
+      <tr><td><code>/spawn</code></td><td>Vuelve al punto de aparición.</td></tr>
+      <tr><td><code>/tp [jugador]</code></td><td>Teletranspórtate a un jugador.</td></tr>
+      <tr><td><code>/pm [jugador] [msg]</code></td><td>Mensaje privado.</td></tr>
+      <tr><td><code>/afk</code></td><td>Te marca como ausente.</td></tr>
+      <tr><td><code>/rules</code></td><td>Muestra las reglas.</td></tr>
+      <tr><td><code>/ranks</code></td><td>Lista de rangos del servidor.</td></tr>
+    </table>
+  </section>
 
-<!-- MODS -->
-<section id="mods">
-  <h2 class="rv">MODS, PLUGINS Y PERSONALIZACIÓN</h2>
-  <p class="lead rv">ClassiCube se personaliza de varias formas. Cada una funciona en un lugar distinto.</p>
-  <div class="grid" id="listaMods"></div>
-</section>
+  <section id="reglas">
+    <h2>📜 REGLAS</h2>
+    <p class="sub">Para que todos la pasemos bien.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">🤝</div><h3>Respeto</h3><p>Trata bien a todos. Nada de insultos ni acoso.</p></div>
+      <div class="card"><div class="ico">🚫</div><h3>Sin griefing</h3><p>No destruyas las construcciones de otros jugadores.</p></div>
+      <div class="card"><div class="ico">📢</div><h3>Sin spam</h3><p>Nada de flood, mayúsculas excesivas ni publicidad.</p></div>
+      <div class="card"><div class="ico">🛡️</div><h3>Sin trampas</h3><p>Prohibido usar hacks o exploits.</p></div>
+    </div>
+  </section>
 
-<!-- RECURSOS -->
-<section id="recursos">
-  <h2 class="rv">RECURSOS</h2>
-  <p class="lead rv">Sitios útiles para jugar, crear y aprender.</p>
-  <input class="buscar" id="buscar" type="text" placeholder="Buscar: foro, wiki, servidores, texturas...">
-  <div class="filtros" id="filtros"></div>
-  <div class="grid" id="lista"></div>
-</section>
+  <section id="faq">
+    <h2>❓ FAQ</h2>
+    <p class="sub">&nbsp;</p>
+    <details><summary>¿Es gratis?</summary><p>Sí, ClassiCube y el servidor son 100% gratis.</p></details>
+    <details><summary>¿Puedo jugar desde el celular?</summary><p>Sí, ClassiCube tiene versión para Android y también funciona en el navegador.</p></details>
+    <details><summary>¿Cómo cambio mi skin?</summary><p>Descarga una skin de esta página, entra a classicube.net → tu cuenta → Skin y súbela. Se ve al reconectarte.</p></details>
+    <details><summary>No me carga el texture pack</summary><p>Reconecta y acepta la descarga. Si sigue fallando, borra la caché del juego y vuelve a entrar.</p></details>
+    <details><summary>¿Cómo reporto un problema?</summary><p>Abre un Issue en el repositorio de GitHub o avisa a un administrador en el chat.</p></details>
+  </section>
+</main>
 
-<!-- CONSEJOS -->
-<section id="consejos">
-  <h2 class="rv">CONSEJOS</h2>
-  <p class="lead rv">Trucos para jugar mejor, construir y manejar tu servidor.</p>
-  <input class="buscar" id="buscarC" type="text" placeholder="Buscar consejo: construir, fps, servidor, skins...">
-  <div class="filtros" id="filtrosC"></div>
-  <div class="grid" id="listaC"></div>
-</section>
+<footer>
+  <p class="px" style="font-size:11px;color:var(--a);margin-bottom:12px">LATAMSERVER</p>
+  <p>Hecho con ❤ para la comunidad de ClassiCube · <a href="https://github.com/TU_USUARIO/TU_REPO">GitHub</a> · <a href="https://www.classicube.net">ClassiCube</a></p>
+  <p style="opacity:.6;margin-top:8px;font-size:12px">Proyecto de fans. No afiliado a Mojang ni a Microsoft.</p>
+</footer>
 
-<!-- CONTROLES -->
-<section id="controles">
-  <h2 class="rv">CONTROLES BÁSICOS</h2>
-  <table class="rv">
-    <tr><th>Tecla</th><th>Acción</th></tr>
-    <tr><td><b>W A S D</b></td><td>Moverte.</td></tr>
-    <tr><td><b>Espacio</b></td><td>Saltar (o subir si vuelas).</td></tr>
-    <tr><td><b>B</b></td><td>Abrir el menú de bloques.</td></tr>
-    <tr><td><b>T</b></td><td>Escribir en el chat.</td></tr>
-    <tr><td><b>Tab</b></td><td>Lista de jugadores.</td></tr>
-    <tr><td><b>F5</b></td><td>Cambiar la cámara.</td></tr>
-    <tr><td><b>F11</b></td><td>Pantalla completa.</td></tr>
-    <tr><td><b>Clic izq. / der.</b></td><td>Romper / colocar bloque.</td></tr>
-  </table>
-  <p class="nota">Pueden variar según versión y dispositivo. Revisa Opciones &rarr; Controles. En el celular son táctiles.</p>
-</section>
+<script>
+const rnd=s=>()=>(s=s*16807%2147483647)/2147483647;
+const R=(g,x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
 
-<!-- COMANDOS -->
-<section id="comandos">
-  <h2 class="rv">COMANDOS DE SERVIDOR</h2>
-  <p class="lead rv">Toca un comando para copiarlo. Muchos requieren rango. Usa <span class="cmd">/help</span> para ver los tuyos.</p>
-  <table class="rv">
-    <tr><th>Comando</th><th>Qué hace</th></tr>
-    <tr><td><span class="cmd">/help</span></td><td>Lista de comandos que puedes usar.</td></tr>
-    <tr><td><span class="cmd">/rules</span></td><td>Muestra las reglas.</td></tr>
-    <tr><td><span class="cmd">/goto [mapa]</span></td><td>Viaja a otro mapa.</td></tr>
-    <tr><td><span class="cmd">/spawn</span></td><td>Vuelve al inicio.</td></tr>
-    <tr><td><span class="cmd">/cuboid</span></td><td>Rellena una zona (marcas dos esquinas).</td></tr>
-    <tr><td><span class="cmd">/replace [antes] [después]</span></td><td>Cambia un bloque por otro en una zona.</td></tr>
-    <tr><td><span class="cmd">/undo</span></td><td>Deshace tus últimos cambios.</td></tr>
-    <tr><td><span class="cmd">/copy</span> y <span class="cmd">/paste</span></td><td>Copia una zona y la pega en otro lugar.</td></tr>
-    <tr><td><span class="cmd">/model [nombre]</span></td><td>Cambia tu modelo (chicken, zombie...).</td></tr>
-    <tr><td><span class="cmd">@jugador mensaje</span></td><td>Mensaje privado.</td></tr>
-  </table>
-  <h3 class="sub">PARA DUEÑOS Y ADMINISTRADORES</h3>
-  <table class="rv">
-    <tr><td><span class="cmd">/newlvl [nombre] [x] [y] [z] [tipo]</span></td><td>Crea un mapa nuevo.</td>
+/* ===== SKINS ===== */
+const SKINS=[
+{n:'Steve',c:'Jugadores',skin:'#c68b5f',hair:'#3b2a1a',eye:'#3a4fb0',body:'#2fa5b5',arm:'#2fa5b5',leg:'#3b3bb0',shoe:'#555'},
+{n:'Alex',c:'Jugadores',skin:'#e0b08a',hair:'#d9772b',eye:'#2f8f3f',body:'#5aa83c',arm:'#5aa83c',leg:'#6b4a2b',shoe:'#3a2a1a',long:1},
+{n:'Gamer',c:'Jugadores',skin:'#e8c19a',hair:'#111',eye:'#222',body:'#c0392b',arm:'#c0392b',leg:'#2c3e50',shoe:'#fff',belt:'#111'},
+{n:'Chica Rosa',c:'Jugadores',skin:'#f0c8a8',hair:'#ff7ab8',eye:'#8e44ad',body:'#ff9ccf',arm:'#ff9ccf',leg:'#8e44ad',shoe:'#fff',long:1},
+{n:'Rubio Surfer',c:'Jugadores',skin:'#e0a878',hair:'#f2d04a',eye:'#1e88e5',body:'#ffeb3b',arm:'#ffeb3b',leg:'#00acc1',shoe:'#eee'},
+{n:'Hacker',c:'Jugadores',skin:'#d9a97c',hair:'#222',eye:'#00e676',body:'#111',arm:'#111',leg:'#1a1a1a',shoe:'#00e676',hat:'#111',rows:3,visor:'#00e67688'},
+{n:'Creeper',c:'Mobs',skin:'#4caf50',creeper:1,body:'#4caf50',arm:'#4caf50',leg:'#4caf50',shoe:'#388e3c',noise:1,hands:0},
+{n:'Zombie',c:'Mobs',skin:'#5b8c4a',eye:'#111',body:'#2e8fb5',arm:'#5b8c4a',leg:'#3b3b99',shoe:'#333',noise:1,hands:0,mouth:'#2f4a28'},
+{n:'Skeleton',c:'Mobs',skin:'#d8d8d8',eye:'#111',white:'#111',body:'#cfcfcf',arm:'#cfcfcf',leg:'#cfcfcf',shoe:'#bbb',ribs:1,hands:0,mouth:'#555'},
+{n:'Enderman',c:'Mobs',skin:'#151515',eye:'#e040fb',white:'#e040fb',body:'#151515',arm:'#151515',leg:'#151515',shoe:'#111',hands:0,mouth:'#151515'},
+{n:'Pig',c:'Mobs',skin:'#f0a0a0',eye:'#222',body:'#f0a0a0',arm:'#f0a0a0',leg:'#e08a8a',shoe:'#c06060',snout:1,hands:0},
+{n:'Villager',c:'Mobs',skin:'#c69a7a',eye:'#2e7d32',body:'#6b4a2b',arm:'#6b4a2b',leg:'#4a3a2a',shoe:'#2a1a0a',nose:1,hair:'#4a3a2a',brow:1},
+{n:'Herobrine',c:'Mobs',skin:'#c68b5f',hair:'#3b2a1a',eye:'#fff',white:'#fff',body:'#2fa5b5',arm:'#2fa5b5',leg:'#3b3bb0',shoe:'#555'},
+{n:'Mago',c:'Fantasía',skin:'#e0b08a',eye:'#1565c0',body:'#5b2c91',arm:'#5b2c91',leg:'#3a1a60',shoe:'#222',hat:'#5b2c91',rows:3,beard:'#eee'},
+{n:'Caballero',c:'Fantasía',skin:'#c68b5f',eye:'#333',body:'#9aa5b1',arm:'#9aa5b1',leg:'#7b8794',shoe:'#444',hat:'#9aa5b1',rows:3,belt:'#5a3a1a'},
+{n:'Pirata',c:'Fantasía',skin:'#d9a97c',eye:'#222',body:'#8b1a1a',arm:'#8b1a1a',leg:'#2b2b2b',shoe:'#111',hat:'#222',rows:3,beard:'#222',belt:'#d4a017'},
+{n:'Rey',c:'Fantasía',skin:'#e0b08a',hair:'#6b4a2b',eye:'#222',body:'#8e24aa',arm:'#8e24aa',leg:'#f4c20d',shoe:'#a67c00',hat:'#f4c20d',rows:1,beard:'#6b4a2b'},
+{n:'Astronauta',c:'Especiales',skin:'#e0b08a',eye:'#222',body:'#f2f2f2',arm:'#f2f2f2',leg:'#e0e0e0',shoe:'#888',hat:'#f2f2f2',rows:8,visor:'#f4c20d',belt:'#e53935'},
+{n:'Ninja',c:'Especiales',skin:'#d9a97c',eye:'#222',body:'#111',arm:'#111',leg:'#111',shoe:'#111',hat:'#111',rows:8,slit:1,belt:'#e53935'},
+{n:'Robot',c:'Especiales',skin:'#9aa0a6',eye:'#ff5252',white:'#333',body:'#607d8b',arm:'#78909c',leg:'#455a64',shoe:'#263238',mouth:'#333',hands:0,ribs:1},
+{n:'Fantasma',c:'Especiales',skin:'#eef3f7',eye:'#222',body:'#eef3f7',arm:'#eef3f7',leg:'#dfe7ee',shoe:'#cfd8e0',hands:0,mouth:'#222'},
+{n:'Oro',c:'Especiales',skin:'#f4c20d',eye:'#6b4a00',white:'#fff3b0',body:'#f4c20d',arm:'#f4c20d',leg:'#d4a017',shoe:'#a67c00',hands:0,noise:1},
+{n:'Diamante',c:'Especiales',skin:'#4de8e0',eye:'#054',body:'#2bc7c0',arm:'#2bc7c0',leg:'#1a9e98',shoe:'#0a6a66',hands:0,noise:1}
+];
+
+function build(d){
+  const c=document.createElement('canvas');c.width=64;c.height=32;const g=c.getContext('2d');
+  const P=(x,y,col)=>R(g,x,y,1,1,col);
+  R(g,0,0,32,16,d.skin);
+  if(d.hair){
+    R(g,8,0,8,8,d.hair);R(g,8,8,8,2,d.hair);R(g,0,8,8,2,d.hair);R(g,16,8,8,2,d.hair);R(g,24,8,8,8,d.hair);
+    if(d.long){R(g,0,8,8,8,d.hair);R(g,16,8,8,8,d.hair);R(g,8,8,1,5,d.hair);R(g,15,8,1,5,d.hair)}
+  }
+  const W=d.white||'#fff';
+  if(d.creeper){
+    R(g,9,11,2,2,'#111');R(g,13,11,2,2,'#111');R(g,11,13,2,3,'#111');R(g,10,14,1,2,'#111');R(g,13,14,1,2,'#111');
+  }else{
+    P(9,12,W);P(10,12,d.eye);P(13,12,d.eye);P(14,12,W);
+    if(d.brow)R(g,9,11,6,1,d.hair);
+    if(d.snout){R(g,10,13,4,2,'#d97a7a');P(11,13,'#7a3a3a');P(12,13,'#7a3a3a')}
+    else if(d.nose){R(g,11,13,2,3,'#a87858')}
+    else R(g,11,14,2,1,d.mouth||'#8a4a3a');
+  }
+  R(g,16,20,24,12,d.body);R(g,20,16,8,4,d.body);
+  R(g,40,20,16,12,d.arm);R(g,44,16,8,4,d.arm);
+  if(d.hands!==0)R(g,40,29,16,3,d.skin);
+  R(g,0,20,16,12,d.leg);R(g,4,16,8,4,d.leg);R(g,0,30,16,2,d.shoe);
+  if(d.belt)R(g,16,28,24,2,d.belt);
+  if(d.ribs)for(let y=21;y<28;y+=2)R(g,20,y,8,1,'#00000040');
+  if(d.noise){const r=rnd(d.n.length*97+5);for(let i=0;i<110;i++){const x=Math.floor(r()*56),y=Math.floor(r()*32);
+    if((y<16&&x<32)||(y>=20&&x<56)||(y>=16&&y<20&&x<56))R(g,x,y,1,1,r()<.5?'#00000030':'#ffffff22')}}
+  if(d.hat){
+    const n=d.rows||2;
+    R(g,40,0,8,8,d.hat);R(g,40,8,8,n,d.hat);R(g,32,8,8,n,d.hat);R(g,48,8,8,n,d.hat);R(g,56,8,8,n,d.hat);
+    if(d.slit)g.clearRect(41,11,6,2);
+    if(d.visor){if(n>=8)g.clearRect(41,10,6,5);R(g,41,10,6,4,d.visor)}
+  }
+  if(d.beard){R(g,40,13,8,3,d.beard);R(g,32,13,8,3,d.beard);R(g,48,13,8,3,d.beard);R(g,56,13,8,3,d.beard)}
+  return c;
+}
+function preview(c){
+  const p=document.createElement('canvas');p.width=16;p.height=32;const g=p.getContext('2d');
+  g.drawImage(c,20,20,8,12,4,8,8,12);
+  g.drawImage(c,44,20,4,12,0,8,4,12);g.drawImage(c,44,20,4,12,12,8,4,12);
+  g.drawImage(c,4,20,4,12,4,20,4,12);g.drawImage(c,8,20,4,12,8,20,4,12);
+  g.drawImage(c,8,8,8,8,4,0,8,8);g.drawImage(c,40,8,8,8,4,0,8,8);
+  return p;
+}
+function download(c,name){c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)})}
+
+const cats=['Todas',...new Set(SKINS.map(s=>s.c))];
+let cat='Todas',q='';
+const built=SKINS.map(s=>({s,tex:build(s)}));
+function renderSkins(){
+  const grid=document.getElementById('skinGrid');grid.innerHTML='';
+  built.filter(o=>(cat==='Todas'||o.s.c===cat)&&o.s.n.toLowerCase().includes(q)).forEach(o=>{
+    const d=document.createElement('div');d.className='card skin';
+    const pv=preview(o.tex);pv.style.cssText='';d.appendChild(pv);
+    d.insertAdjacentHTML('beforeend',`<h3>${o.s.n}</h3><small>${o.s.c}</small>`);
+    const b=document.createElement('button');b.className='btn';b.textContent='⬇ DESCARGAR';
+    b.onclick=()=>download(o.tex,'skin_'+o.s.n.toLowerCase().replace(/\s+/g,'_'));
+    d.appendChild(b);grid.appendChild(d);
+  });
+  if(!grid.children.length)grid.innerHTML='<p>No hay skins con ese nombre 😢</p>';
+}
+const f=document.getElementById('filters');
+cats.forEach(k=>{const b=document.createElement('button');b.textContent=k;if(k===cat)b.className='on';
+  b.onclick=()=>{cat=k;[...f.querySelectorAll('button')].forEach(x=>x.className=x===b?'on':'');renderSkins()};f.appendChild(b)});
+const inp=document.createElement('input');inp.placeholder='🔍 Buscar skin...';
+inp.oninput=()=>{q=inp.value.toLowerCase();renderSkins()};f.appendChild(inp);
+renderSkins();
+document.getElementById('nSkins').textContent=SKINS.length;
+
+/* Skins del hero */
+const hs=document.getElementById('heroSkins');
+['Steve','Alex','Creeper','Enderman','Mago'].forEach(n=>{const o=built.find(o=>o.s.n===n);const p=preview(o.tex);p.style.cssText='width:64px;height:128px;image-rendering:pixelated';hs.appendChild(p)});
+
+/* ===== BLOQUES ===== */
+const BLOCKS=[
